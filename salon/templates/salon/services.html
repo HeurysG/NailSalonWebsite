@@ -1,0 +1,111 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+
+{% block title %}Services - Sirena Beauty Studio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="min-height: 50vh;">
+    <div class="hero-content">
+        <h1>Our Services</h1>
+        <p>Discover our comprehensive range of nail care services, from classic manicures to stunning nail art designs.</p>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5">
+    <div class="container">
+        {% for category_name, services in services_by_category.items %}
+        <div class="mb-5">
+            <h2 class="section-title">{{ category_name }}</h2>
+            <div class="row">
+                {% for service in services %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        {% if service.image and service.image.url %}
+                            <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'salon/images/services/placeholder.svg' %}" class="card-img-top" alt="{{ service.name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title text-gold service-title">{{ service.name }}</h5>
+                            <p class="card-text text-gold service-desc">{{ service.description }}</p>
+                            <div class="d-flex justify-content-start align-items-center mb-3">
+                                <span class="text-gold-light fw-bold fs-5">${{ service.price }}</span>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a href="https://sirenabeautystudio.cloveronline.com" target="_blank" rel="noopener" class="btn btn-primary btn-bubbly">Book Now</a>
+                                <a href="{% url 'salon:service_detail' service.id %}" class="btn btn-outline-light btn-bubbly">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p>No services available in this category at the moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center">
+            <h2 class="section-title">No Services Available</h2>
+            <p>We're currently updating our service offerings. Please check back soon!</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Pricing Information -->
+<section class="py-5" style="background: rgba(255, 255, 255, 0.05);">
+    <div class="container">
+        <h2 class="section-title">Pricing Information</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="text-gold gold-header mb-3"><i class="fas fa-info-circle me-2"></i>What's Included</h5>
+                                <ul class="list-unstyled gold-list">
+                                    <li><i class="fas fa-check text-success me-2"></i>Professional consultation</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Premium quality products</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Relaxing, elegant ambiance</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Expert nail technicians</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Sanitized equipment</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="text-gold gold-header mb-3"><i class="fas fa-clock me-2"></i>Appointment Tips</h5>
+                                <ul class="list-unstyled gold-list">
+                                    <li><i class="fas fa-star text-gold me-2"></i>Arrive 10 minutes early</li>
+                                    <li><i class="fas fa-star text-gold me-2"></i>Remove existing polish</li>
+                                    <li><i class="fas fa-star text-gold me-2"></i>Bring inspiration photos</li>
+                                    <li><i class="fas fa-star text-gold me-2"></i>24-hour cancellation policy</li>
+                                    <li><i class="fas fa-star text-gold me-2"></i>Payment accepted at service</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title">Ready to Book Your Service?</h2>
+                <p class="lead mb-4">Choose your preferred service and book your appointment online. We can't wait to pamper you!</p>
+                <a href="{% url 'salon:booking' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %} 

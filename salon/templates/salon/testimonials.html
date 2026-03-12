@@ -1,0 +1,63 @@
+{% extends 'salon/base.html' %}
+
+{% block title %}Testimonials - Sirena Beauty Studio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="min-height: 50vh;">
+    <div class="hero-content">
+        <h1>Client Testimonials</h1>
+        <p>Read what our amazing clients have to say about their Sirena experience.</p>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5">
+    <div class="container">
+        {% if testimonials %}
+        <div class="row">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= testimonial.rating %}
+                                    <i class="fas fa-star text-gold"></i>
+                                {% else %}
+                                    <i class="far fa-star text-muted"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="card-text fst-italic">"{{ testimonial.comment }}"</p>
+                        <h6 class="card-title text-gold">{{ testimonial.customer_name }}</h6>
+                        <small class="text-muted">{{ testimonial.created_at|date:"F j, Y" }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center">
+            <h3 class="text-gold">No Testimonials Yet</h3>
+            <p>Be the first to share your experience with Sirena!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: rgba(255, 255, 255, 0.05);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title">Ready to Join Our Happy Clients?</h2>
+                <p class="lead mb-4">Book your appointment today and experience the magic of top-tier nail care!</p>
+                <a href="{% url 'salon:booking' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-calendar-plus me-2"></i>Book Your Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

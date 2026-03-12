@@ -1,0 +1,61 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+
+{% block title %}{{ service.name }} - Sirena Beauty Studio{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    {% if service.image and service.image.url %}
+                        <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.name }}" style="height: 400px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'salon/images/services/placeholder.svg' %}" class="card-img-top" alt="{{ service.name }}" style="height: 400px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h1 class="card-title text-gold">{{ service.name }}</h1>
+                        <p class="card-text">{{ service.description }}</p>
+                        <div class="d-flex justify-content-start align-items-center mb-4">
+                            <span class="text-gold fw-bold fs-3">${{ service.price }}</span>
+                        </div>
+                        <a href="https://sirenabeautystudio.cloveronline.com" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calendar-plus me-2"></i>Book This Service
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title text-gold">Service Details</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Category:</strong> {{ service.get_category_display }}</li>
+                            <li><strong>Price:</strong> ${{ service.price }}</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                {% if related_services %}
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-gold">Related Services</h5>
+                        {% for related in related_services %}
+                        <div class="mb-3">
+                            <h6>{{ related.name }}</h6>
+                            <p class="small">{{ related.description|truncatewords:10 }}</p>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-gold">${{ related.price }}</span>
+                                <a href="{% url 'salon:service_detail' related.id %}" class="btn btn-sm btn-outline-light">View</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

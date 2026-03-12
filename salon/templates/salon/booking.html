@@ -1,0 +1,106 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+
+{% block title %}Book Appointment - Sirena Beauty Studio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="min-height: 50vh;">
+    <div class="hero-content">
+        <h1>Book Your Appointment</h1>
+        <p>Reserve your spot and let our artists take care of the rest.</p>
+        <a href="https://sirenabeautystudio.cloveronline.com"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-primary btn-lg">
+            <i class="fas fa-calendar-plus me-2"></i>Book Online with Clover
+        </a>
+    </div>
+</section>
+
+<!-- Short Booking Info / Expectations -->
+<section class="py-5" style="background: var(--black-true);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body p-5">
+                        <h2 class="section-title text-center mb-4">Before You Book</h2>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <h5 class="text-gold"><i class="fas fa-clock me-2"></i>Business Hours</h5>
+                                <ul class="list-unstyled text-gold">
+                                    <li>Mon-Sat 10:00 AM - 7:00 PM</li>
+                                    <li>Sun: Closed</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5 class="text-gold"><i class="fas fa-info-circle me-2"></i>Quick Notes</h5>
+                                <ul class="list-unstyled text-gold">
+                                    <li>Arrive 10 minutes early when you can</li>
+                                    <li>Remove existing polish if possible</li>
+                                    <li>Bring any inspiration photos</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <hr class="my-4" style="border-color: var(--gold);">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <h5 class="text-gold"><i class="fas fa-sync-alt me-2"></i>Cancellations</h5>
+                                <p class="text-gold">
+                                    We kindly ask for at least 24 hours’ notice if you need to cancel or move your appointment.
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5 class="text-gold"><i class="fas fa-credit-card me-2"></i>Payments</h5>
+                                <p class="text-gold">
+                                    Payment is due at the time of service. Some bookings may require a card on file or deposit, which will be shown in Clover.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="mt-3 small text-gold">
+                            Full booking and cancellation terms are displayed during checkout in our Clover system.
+                        </p>
+                        <div class="text-center mt-4">
+                            <a href="https://sirenabeautystudio.cloveronline.com"
+                               target="_blank"
+                               rel="noopener"
+                               class="btn btn-primary btn-lg">
+                                <i class="fas fa-calendar-plus me-2"></i>Book Now with Clover
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Information (still useful for browsing) -->
+<section class="py-5" style="background: var(--black-true);">
+    <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="row">
+            {% for service in services %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    {% if service.image and service.image.url %}
+                        <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.name }}" style="height: 150px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'salon/images/services/placeholder.svg' %}" class="card-img-top" alt="{{ service.name }}" style="height: 150px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="card-title text-gold booking-service-title">{{ service.name }}</h6>
+                        <p class="card-text text-gold booking-service-desc small">{{ service.description|truncatewords:15 }}</p>
+                        <div class="d-flex justify-content-start align-items-center">
+                            <span class="text-gold-light fw-bold">${{ service.price }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+

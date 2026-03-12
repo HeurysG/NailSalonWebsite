@@ -1,0 +1,165 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+
+{% block title %}About Us - Sirena Beauty Studio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="min-height: 50vh;">
+    <div class="hero-content">
+        <h1>About Sirena</h1>
+        <p>Discover our story and meet the talented team behind your luxury beauty experience.</p>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title text-start text-gold">Our Story</h2>
+                <p class="lead mb-4">Sirena Beauty Studio was born from a passion for creating beautiful nail art and providing a relaxing, elegant experience. Our founder wanted to create a space where clients could escape the everyday and immerse themselves in luxury beauty care.</p>
+                <p>Every detail of our studio has been carefully designed to provide a tranquil, modern, and elegant environment. From our sophisticated color palette to our relaxing ambiance, we've created an environment that soothes the soul while pampering your nails.</p>
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <div class="text-center">
+                            <h4 class="text-gold">5+</h4>
+                            <p>Years of Experience</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center">
+                            <h4 class="text-gold">1000+</h4>
+                            <p>Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body text-center p-5">
+                        <i class="fas fa-water fa-5x text-gold mb-4"></i>
+                        <h3 class="text-gold about-card-title">Signature Luxury</h3>
+                        <p class="text-gold about-card-text">Our commitment to excellence and attention to detail ensures that every visit to Sirena Beauty Studio is a memorable experience. We use only the highest quality products and stay up-to-date with the latest trends and techniques in beauty care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Team -->
+{% if staff_members %}
+<section class="py-5" style="background: rgba(255, 255, 255, 0.05);">
+    <div class="container">
+        <h2 class="section-title">Meet Our Team</h2>
+        <div class="row">
+            {% for staff in staff_members %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card text-center h-100">
+                    {% if staff.image %}
+                        <img src="{{ staff.image.url }}" class="card-img-top" alt="{{ staff.name }}" style="height: 250px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'salon/images/staff/placeholder.svg' %}" class="card-img-top" alt="{{ staff.name }}" style="height: 250px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title text-gold about-staff-title">{{ staff.name }}</h5>
+                        <p class="text-gold about-staff-position">{{ staff.position }}</p>
+                        <p class="card-text text-gold about-staff-bio">{{ staff.bio|truncatewords:30 }}</p>
+                        {% if staff.specialties %}
+                            <p class="small text-gold"><strong>Specialties:</strong> {{ staff.specialties }}</p>
+                        {% endif %}
+                        <p class="small text-gold"><strong>Experience:</strong> {{ staff.experience_years }} years</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Testimonials -->
+{% if testimonials %}
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="row">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= testimonial.rating %}
+                                    <i class="fas fa-star text-gold"></i>
+                                {% else %}
+                                    <i class="far fa-star text-muted"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="card-text fst-italic text-gold about-testimonial-text">"{{ testimonial.comment }}"</p>
+                        <h6 class="card-title text-gold about-testimonial-name">{{ testimonial.customer_name }}</h6>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Values -->
+<section class="py-5" style="background: rgba(255, 255, 255, 0.05);">
+    <div class="container">
+        <h2 class="section-title">Our Values</h2>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-heart fa-3x text-gold mb-3"></i>
+                    <h5>Passion</h5>
+                    <p>We're passionate about creating beautiful nails and providing exceptional service.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-star fa-3x text-gold mb-3"></i>
+                    <h5>Quality</h5>
+                    <p>We use only the highest quality products and maintain the highest standards.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-shield-alt fa-3x text-gold mb-3"></i>
+                    <h5>Safety</h5>
+                    <p>Your health and safety are our top priorities. All equipment is properly sanitized.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-smile fa-3x text-gold mb-3"></i>
+                    <h5>Happiness</h5>
+                    <p>We want every client to leave our studio feeling beautiful and satisfied.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title">Ready to Experience Sirena?</h2>
+                <p class="lead mb-4">Book your appointment today and discover the magic of luxury beauty care.</p>
+                <a href="{% url 'salon:booking' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-calendar-plus me-2"></i>Book Your Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %} 

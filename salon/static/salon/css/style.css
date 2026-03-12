@@ -1,0 +1,400 @@
+:root {
+    --black: #111111;
+    --black-true: #000000;
+    --black-light: #181818;
+    --deep-black: #0a0a0a;
+    --gold: #bfa76a;
+    --gold-light: #e6d8b4;
+    --white: #ffffff;
+    --gray: #222;
+    --gray-light: #333;
+    --ocean-teal: #0cbaba;
+    --ocean-blue: #380036;
+}
+
+/* GLOBAL LAYOUT / BACKGROUND ----------------------------------- */
+
+html,
+body {
+    background: var(--black-true) !important;  /* fight Bootstrap's white body */
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+/* if you have a main wrapper in base.html, catch it too */
+main,
+.page-content,
+.content-wrapper {
+    background: var(--black-true) !important;
+}
+
+/* Ensure all sections and containers have dark backgrounds */
+section {
+    background: var(--black-true) !important;
+}
+
+.container,
+.container-fluid {
+    background: transparent !important;
+}
+
+/* Override Bootstrap's default white backgrounds */
+.row {
+    background: transparent !important;
+}
+
+[class*="col-"] {
+    background: transparent !important;
+}
+
+/* Override any Bootstrap utility classes that might add white backgrounds */
+.bg-white,
+.bg-light {
+    background: var(--black-true) !important;
+}
+
+/* Ensure paragraphs and text elements don't have white backgrounds */
+p, div, span, h1, h2, h3, h4, h5, h6, li, ul, ol {
+    background: transparent !important;
+}
+
+
+/* body text tweaks */
+body {
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+}
+
+/* NAVBAR -------------------------------------------------------- */
+
+.navbar {
+    background: var(--black-true) !important;
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold) !important;
+    letter-spacing: 2px;
+}
+
+.navbar-nav .nav-link {
+    color: var(--white) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--gold) !important;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    background: var(--gold);
+    transition: width 0.3s;
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+/* HERO SECTION -------------------------------------------------- */
+
+.hero-section {
+    background: var(--black-true) !important;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid var(--gray-light);
+    margin-bottom: 3rem;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+    opacity: 0.85;
+}
+
+/* BUTTONS ------------------------------------------------------- */
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border: none;
+    color: var(--black-true);
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(191, 167, 106, 0.08);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    color: var(--black-true);
+    box-shadow: 0 4px 16px rgba(191, 167, 106, 0.18);
+}
+
+.btn-outline-light {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.btn-outline-light:hover {
+    background: var(--gold);
+    color: var(--black-true);
+}
+
+/* Bubbly button style for services */
+.btn-bubbly {
+    border-radius: 25px !important;
+    padding: 12px 24px !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px rgba(191, 167, 106, 0.2) !important;
+    transition: all 0.3s ease !important;
+    border: none !important;
+}
+
+.btn-bubbly:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(191, 167, 106, 0.3) !important;
+}
+
+.btn-outline-light.btn-bubbly {
+    background: transparent;
+    border: 2px solid var(--gold) !important;
+    color: var(--gold);
+}
+
+.btn-outline-light.btn-bubbly:hover {
+    background: var(--gold);
+    color: var(--black-true);
+    transform: translateY(-2px);
+}
+
+/* TITLES & TEXT UTILITIES --------------------------------------- */
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+}
+
+/* generic gold text helpers */
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.text-gold-light {
+    color: var(--gold-light) !important;
+}
+
+/* home page specific helpers (used in home.html) */
+.section-title.text-gold,
+.home-service-title,
+.home-gallery-title,
+.home-card-title {
+    color: var(--gold) !important;
+    font-weight: 700;
+}
+
+.home-service-desc,
+.home-card-text,
+.testimonial-text {
+    color: var(--gold) !important;
+    opacity: 0.85;
+}
+
+/* generic "gold lists" if you use them elsewhere */
+.gold-list li,
+.gold-header,
+.service-title {
+    color: var(--gold) !important;
+}
+
+.service-title {
+    font-weight: 700;
+}
+
+.service-desc {
+    color: var(--gold) !important;
+    opacity: 0.85;
+}
+
+/* CARDS --------------------------------------------------------- */
+
+.card {
+    background: var(--black-light) !important;
+    border: 1px solid var(--gray-light);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.10);
+    transition: box-shadow 0.2s, border-color 0.2s;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+.card-body {
+    background: transparent !important;
+}
+
+.card:hover {
+    box-shadow: 0 8px 32px rgba(191, 167, 106, 0.10);
+    border-color: var(--gold);
+}
+
+.card-title {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Gallery specific styles */
+.gallery-item .card-img-top {
+    height: 300px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    display: block;
+}
+
+.gallery-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-item .card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* FORMS & ALERTS ----------------------------------------------- */
+
+.form-control {
+    background: var(--gray-light);
+    border: 1px solid var(--gold-light);
+    color: var(--white);
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    background: var(--gray);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(191, 167, 106, 0.15);
+    color: var(--white);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+.alert-success {
+    background: rgba(40, 167, 69, 0.15);
+    color: #28a745;
+    border-left: 4px solid #28a745;
+}
+
+.alert-danger {
+    background: rgba(220, 53, 69, 0.15);
+    color: #dc3545;
+    border-left: 4px solid #dc3545;
+}
+
+/* CONTACT PAGE ------------------------------------------------- */
+
+.contact-info .fa-2x {
+    width: 2rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* FOOTER -------------------------------------------------------- */
+
+.footer {
+    background: var(--black-true) !important;
+    border-top: 2px solid var(--gold);
+    padding: 3rem 0 1rem;
+    margin-top: 5rem;
+}
+
+.footer h5 {
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer p,
+.footer a {
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.footer a:hover {
+    color: var(--gold);
+}
+
+.social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: var(--gold);
+    color: var(--black-true);
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: all 0.2s;
+}
+
+.social-links a:hover {
+    background: var(--gold-light);
+    color: var(--black-true);
+}
+
+/* RESPONSIVE ---------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .section-title {
+        font-size: 1.5rem;
+    }
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
